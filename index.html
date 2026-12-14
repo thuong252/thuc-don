@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b4531f">
+<title>Bếp nhà mình</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="anh-192.png">
+<link rel="apple-touch-icon" href="anh-192.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f7f4f0; color: #241f1b; font-size: 16px; line-height: 1.4; }
+  main { max-width: 640px; margin: 0 auto; padding: 12px 12px 90px; }
+  h1 { font-size: 20px; margin: 4px 0 12px; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  h3 { font-size: 14px; margin: 14px 0 6px; color: #7a6a5d; }
+  .the { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+  input, select, button, textarea { font: inherit; color: inherit; }
+  input, select, textarea { width: 100%; padding: 11px; border: 1px solid #ddd2c8; border-radius: 10px; background: #fff; }
+  input[type=checkbox] { width: 22px; height: 22px; flex: 0 0 auto; accent-color: #b4531f; }
+  label { display: block; font-size: 13px; color: #7a6a5d; margin: 10px 0 4px; }
+  button, a.nut { cursor: pointer; border: 0; border-radius: 10px; padding: 10px 12px; background: #f0e9e2; text-decoration: none; color: inherit; display: inline-block; text-align: center; }
+  button.chinh { background: #b4531f; color: #fff; font-weight: 600; width: 100%; padding: 14px; }
+  button.on { background: #b4531f; color: #fff; }
+  button.nho { padding: 5px 10px; font-size: 13px; }
+  .hang { display: flex; gap: 8px; align-items: center; }
+  .hang > .gian { flex: 1; min-width: 0; }
+  .chon { display: flex; flex-wrap: wrap; gap: 6px; }
+  small, .mo { color: #7a6a5d; font-size: 13px; }
+  .ngay.homnay { border: 2px solid #b4531f; }
+  .bua { display: flex; gap: 8px; padding: 8px 0; border-top: 1px solid #f0e9e2; align-items: flex-start; }
+  .bua > span { width: 40px; flex: 0 0 40px; font-size: 13px; color: #7a6a5d; padding-top: 6px; }
+  .bua .chon { flex: 1; }
+  .mon { background: #faf6f2; border: 1px solid #eee3d9; padding: 6px 10px; text-align: left; font-size: 15px; }
+  .mon.luuy { background: #fff3d6; border-color: #eecb75; }
+  .cong { background: none; color: #b4531f; padding: 6px 8px; }
+  .nhan { font-size: 12px; border-radius: 6px; padding: 2px 7px; background: #f0e9e2; white-space: nowrap; }
+  .nhan.d { background: #fbe0d0; color: #8a3a10; }
+  .nhan.t { background: #dff0e4; color: #1f6b3a; }
+  .nhan.cn { background: #efe0fa; color: #5b2a86; }
+  .dong { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #f0e9e2; }
+  .dong > div { flex: 1; min-width: 0; }
+  .dong.xong .ten { text-decoration: line-through; color: #a2968b; }
+  .canhbao { background: #fff3d6; color: #6b4700; border-radius: 10px; padding: 10px; font-size: 14px; margin: 6px 0; }
+  .nguy { background: #fde2dd; color: #8f1d12; }
+  .gap { color: #c1440e; font-weight: 700; }
+  .het { color: #b3261e; font-weight: 700; }
+  .vach { height: 9px; background: #f0e9e2; border-radius: 5px; overflow: hidden; }
+  .vach i { display: block; height: 100%; background: #b4531f; border-radius: 5px; }
+  .so { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .so .the { margin: 0; padding: 10px; }
+  .so b { font-size: 20px; display: block; }
+  .cuon { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 13px; white-space: nowrap; width: 100%; }
+  th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid #f0e9e2; }
+  th:first-child, td:first-child { text-align: left; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e8ded5; display: flex; justify-content: center; padding: 5px; gap: 2px; z-index: 5; }
+  nav button { flex: 1; max-width: 130px; background: none; font-size: 12px; padding: 6px 2px; }
+  nav button span { display: block; font-size: 20px; }
+  nav button.on { background: #fbe9dd; color: #8a3a10; font-weight: 700; }
+  #nen { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 10; display: flex; align-items: flex-end; justify-content: center; }
+  #hop { background: #f7f4f0; width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 14px; overscroll-behavior: contain; }
+  #bao { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #241f1b; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; width: max-content; max-width: 92%; display: none; z-index: 20; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="bao"></div>
+<main id="man"></main>
+<nav id="menu">
+  <button data-t="thucdon"><span>🍲</span>Thực đơn</button>
+  <button data-t="dicho"><span>🛒</span>Đi chợ</button>
+  <button data-t="tulanh"><span>🧊</span>Tủ lạnh</button>
+  <button data-t="thongke"><span>📊</span>Tổng quan</button>
+  <button data-t="them"><span>⚙️</span>Thêm</button>
+</nav>
+<div id="nen" hidden><div id="hop"></div></div>
+<script src="cauhinh.js"></script>
+<script src="dulieu.js"></script>
+<script src="logic.js"></script>
+<script src="lich-su.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
